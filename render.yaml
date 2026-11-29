@@ -1,0 +1,16 @@
+# One-click deploy on Render (render.com): New → Blueprint → this repository.
+services:
+  - type: web
+    name: live-quiz
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Live Quiz
+      - key: HOST_PASSWORD
+        sync: false   # set it in the Render dashboard
+      - key: NODE_VERSION
+        value: "22"

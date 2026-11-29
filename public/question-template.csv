@@ -1,0 +1,6 @@
+type,question,option_a,option_b,option_c,option_d,correct,time_limit,explanation
+quiz,Who is responsible for the trial-related medical care of participants at a site?,The sponsor,The investigator,The monitor,The ethics committee,B,20,The investigator is responsible for medical decisions and care of participants at their site.
+quiz,When must written informed consent be obtained?,Before any trial-specific procedure,At the first dosing visit,Within 7 days of enrolment,Only if the participant asks,A,20,Consent comes first: no trial-specific procedure may happen before it.
+quiz,Which document gives investigators the clinical and non-clinical data on the product?,The protocol,The Investigator's Brochure,The case report form,The monitoring plan,B,20,
+poll,How confident do you feel explaining a protocol deviation?,Very confident,Fairly confident,Not yet,,,15,Use the spread of answers to start the discussion.
+quiz,True or false: an investigator can delegate tasks and their responsibility for them.,True,False,,,B,15,Tasks can be delegated; responsibility stays with the investigator.

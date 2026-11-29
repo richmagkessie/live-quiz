@@ -1,0 +1,19 @@
+type,question,option_a,option_b,option_c,option_d,correct,time_limit,explanation
+poll,How confident do you feel about statistics right now?,Very confident,Fairly confident,A little shaky,Not at all,,15,Let's see how this changes by the end of the quiz.
+quiz,"What is the mean of 2, 4, 6, 8 and 10?",5,6,7,30,B,20,"Add them up (30) and divide by how many there are (5): 30 / 5 = 6."
+quiz,"What is the median of 3, 7, 1, 9 and 5?",7,9,5,1,C,20,"Sort first: 1, 3, 5, 7, 9. The middle value is 5."
+quiz,"What is the median of 2, 4, 6 and 8?",4,5,6,20,B,20,"With an even count, average the two middle values: (4 + 6) / 2 = 5."
+quiz,"What is the mode of 2, 3, 3, 5, 7, 3, 5?",3,5,7,4,A,20,The mode is the most frequent value. 3 appears three times.
+quiz,"What is the range of 4, 10, 15 and 7?",11,15,9,4,A,20,Range = largest minus smallest: 15 - 4 = 11.
+quiz,Which measure of centre is most affected by an extreme outlier?,Median,Mode,Mean,They are all affected equally,C,20,"The mean uses every value, so one extreme value pulls it towards itself. The median barely moves."
+quiz,What does the standard deviation measure?,The middle value of the data,How spread out the data is around the mean,The most common value,The total of all values,B,20,A small standard deviation means values sit close to the mean; a large one means they are widely spread.
+quiz,"If you add 5 to every value in a data set, what happens to the standard deviation?",It increases by 5,It doubles,It stays the same,It decreases by 5,C,25,Shifting every value by the same amount moves the mean but does not change how spread out the values are.
+quiz,How is variance related to standard deviation?,Variance is the square of the standard deviation,Variance is half the standard deviation,They are always equal,Variance is the square root of the standard deviation,A,20,Standard deviation = square root of variance. So variance = standard deviation squared.
+quiz,"In a normal distribution, roughly what percentage of values lie within 1 standard deviation of the mean?",50%,68%,95%,99.7%,B,20,"The 68-95-99.7 rule: about 68% within 1 SD, 95% within 2 SD, 99.7% within 3 SD."
+quiz,Which of these is a categorical variable?,Height in centimetres,Blood type,Number of siblings,Temperature in °C,B,20,"Blood type puts people into groups (A, B, AB, O). The others are numerical."
+quiz,A correlation coefficient of r = -0.9 shows what kind of relationship?,Strong positive,Weak negative,No relationship,Strong negative,D,20,"The sign gives the direction (negative: one goes up as the other goes down). The size, close to 1, shows it is strong."
+quiz,"True or false: if two variables are strongly correlated, one must cause the other.",True,False,,,B,15,Correlation does not imply causation. A third factor or coincidence can link two variables.
+quiz,You flip a fair coin twice. What is the probability of getting heads both times?,1/2,1/3,1/4,1/8,C,25,"Independent events multiply: 1/2 × 1/2 = 1/4."
+quiz,What is a sample in statistics?,The entire group being studied,A subset of the population,The average of the data,A type of graph,B,20,We study a sample to draw conclusions about the whole population.
+quiz,Which graph is best for showing the distribution of a continuous variable such as height?,Pie chart,Histogram,Bar chart of categories,Scatter plot,B,20,A histogram groups continuous values into intervals and shows how many fall in each.
+poll,Which topic would you like to revisit?,Mean median and mode,Spread and standard deviation,Probability,Correlation,,15,Use this to plan the next session.
