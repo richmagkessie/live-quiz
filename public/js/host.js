@@ -242,7 +242,7 @@
     applyName();
     applyZoom();
     announce(v.state === 'lobby' ? '' : v.state === 'question' ? `Question ${v.qIndex + 1}. ${q.text}`
-      : v.state === 'reveal' ? (q.correct != null ? `Correct answer: ${LETTERS[q.correct]}, ${q.options[q.correct]}` : 'Poll results')
+      : v.state === 'reveal' ? (q.correct != null ? `Correct answer: ${q.options[q.correct]}` : 'Poll results')
         : v.state === 'final' ? 'Final results' : 'Leaderboard');
 
     if (v.state === 'question') qTimer.start(q.remainingMs, q.timeLimit * 1000);

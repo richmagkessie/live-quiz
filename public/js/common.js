@@ -20,7 +20,6 @@ function el(tag, attrs, ...children) {
 }
 
 let appName = 'markIt';
-const LETTERS = ['A', 'B', 'C', 'D'];
 const SHAPES = [
   'M12 3 22 20H2Z',                       // triangle
   'M12 2 22 12 12 22 2 12Z',              // diamond
@@ -39,7 +38,8 @@ function shape(i) {
 }
 
 // Letter + shape, so an answer is never identified by colour alone.
-function badge(i) { return el('span', { class: 'badge', role: 'img', 'aria-label': LETTERS[i] }, LETTERS[i], shape(i)); }
+// Colour shape only; the option text says what the answer is.
+function badge(i) { return el('span', { class: 'badge', 'aria-hidden': 'true' }, shape(i)); }
 
 // Empty radio ring; CSS fills it when its button is selected.
 function radio() { return el('span', { class: 'radio', 'aria-hidden': 'true' }); }

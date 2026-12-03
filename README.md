@@ -16,7 +16,7 @@ Requires Node 18+. Phones on the same Wi-Fi can join via your computer's local I
 ## Running a quiz
 
 1. Open `/host`, enter the host password and a title, upload the questions CSV.
-2. Players open the site (or scan the QR) and enter the PIN and a name.
+2. Players open the site (or scan the QR) and enter the PIN and their index number.
 3. Press **Start quiz**. Each question closes when time runs out or everyone has answered.
 4. Reveal → leaderboard → next question, automatically (6 s / 10 s) or by pressing Next.
 5. Final podium; **Download results** (a locked Excel file) for the full per-question breakdown.
