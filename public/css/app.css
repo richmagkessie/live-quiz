@@ -430,7 +430,10 @@ button.barrow{cursor:pointer;grid-template-columns:auto auto minmax(0,1.5fr) min
 .status p{font-size:18px;}
 .player-main .card.status.right{background:var(--good-bg);}
 .player-main .card.status.wrong{background:#131d33;}
-.player-main .card.status.right,.player-main .card.status.wrong{border-radius:5px;}
+.player-main .card.status.bad{border-color:#ff6b6b;background:#2a1215;}
+.status.bad .pts{color:#ff8a8a;}
+.player-main .card.status.right,.player-main .card.status.wrong,.player-main .card.status.bad{border-radius:5px;}
+.qcount .myrank{color:var(--text);font-variant-numeric:tabular-nums;}
 :is(.sheet,.players-panel,.player-main:not(:has(.join))) :focus-visible{outline-color:#8ab8ff;}
 @media(max-width:900px){
   .lobby{grid-template-columns:minmax(0,1fr);max-width:340px;gap:26px;}

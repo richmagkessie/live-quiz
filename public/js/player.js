@@ -140,7 +140,7 @@
 
     if (v.state === 'lobby') return screen('✅', `You're in, ${v.me.name}!`, 'See your index number on the big screen? The quiz starts soon.');
 
-    const counter = q ? el('div', { class: 'qcount' }, el('span', {}, `Question ${v.qIndex + 1} of ${v.total}`, q.type === 'poll' ? el('span', { class: 'tag' }, 'Poll') : null)) : null;
+    const counter = q ? el('div', { class: 'qcount' }, el('span', {}, `Question ${v.qIndex + 1} of ${v.total}`, q.type === 'poll' ? el('span', { class: 'tag' }, 'Poll') : null), el('span', { class: 'myrank' }, `#${v.me.rank} of ${v.playerCount}`)) : null;
 
     if (v.state === 'question') {
       if (v.myChoice !== null) {
@@ -166,16 +166,14 @@
 
     if (v.state === 'reveal' || v.state === 'leaderboard') {
       const r = v.result;
-      // Rank is shown only as good news, so nobody is told they are last.
-      const top = v.me.rank <= 3 && v.me.score > 0;
-      const rank = el('p', { class: 'rankline' }, top ? `You are #${v.me.rank} with ${v.me.score} pts` : `You have ${v.me.score} pts`);
+      const rank = el('p', { class: 'rankline' }, 'You are ', el('b', {}, `#${v.me.rank}`), ` of ${v.playerCount} · `, el('b', {}, `${v.me.score} pts`));
       const answerName = r.correctIndex != null ? `${LETTERS[r.correctIndex]}: ${q.options[r.correctIndex]}` : '';
       let box;
       if (q.type === 'poll') box = statusBox('🗳️', r.answered ? 'Thanks for voting' : 'No vote this time', 'See how everyone voted on the big screen.');
       else if (r.voided) box = statusBox('🚫', 'Question voided', 'No points for anyone on this one.');
-      else if (!r.answered) box = statusBox('⏱️', "Time ran out, and that's okay", `The answer is ${answerName}`, 'wrong');
+      else if (!r.answered) box = statusBox('⏱️', "Time's up", `The answer is ${answerName}`, 'bad', '+0');
       else if (r.correct) box = statusBox('🎉', 'Correct!', v.me.streak > 1 ? `🔥 ${v.me.streak} in a row` : '', 'right', `+${r.points}`);
-      else box = statusBox('💡', 'Good try, keep going!', `The answer is ${answerName}`, 'wrong');
+      else box = statusBox('❌', 'Wrong', `The answer is ${answerName}`, 'bad', '+0');
       const more = v.qIndex + 1 < v.total;
       const label = more ? 'Next question coming up' : 'Final results coming up';
       app.replaceChildren(counter, box, rank, v.wait ? waitBar(label, v.wait.leftMs, v.wait.totalMs) : waitBar(`${label} when the host is ready`));
@@ -183,8 +181,8 @@
     }
 
     if (v.state === 'final') {
-      const medal = (v.me.score > 0 && ['🥇', '🥈', '🥉'][v.me.rank - 1]) || '👏';
-      screen(medal, medal !== '👏' ? `You finished #${v.me.rank}!` : `Well played, ${v.me.name}!`, `${v.me.score} points. Thanks for playing!`,
+      const medal = (v.me.score > 0 && ['🥇', '🥈', '🥉'][v.me.rank - 1]) || '🏁';
+      screen(medal, `You finished #${v.me.rank} of ${v.playerCount}`, `${v.me.score} points. Thanks for playing!`,
         el('button', { class: 'btn', onclick: () => { forget(); renderJoin(); } }, 'Join another quiz'));
       store(KEY, null);
     }
