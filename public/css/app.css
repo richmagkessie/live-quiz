@@ -48,8 +48,8 @@ input::placeholder{color:#59657d;opacity:1;}
 /* ── answer identity: letter + shape + colour ── */
 .opt-0{--c:var(--o0);} .opt-1{--c:var(--o1);} .opt-2{--c:var(--o2);} .opt-3{--c:var(--o3);}
 .badge{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;background:var(--c);color:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:1.1em;line-height:1.3;}
-.shape{display:inline-flex;width:.85em;height:.85em;}
-.shape svg{width:100%;height:100%;fill:currentColor;}
+
+
 .tagline{font-family:var(--brandfont);font-size:18px;line-height:1.3;color:var(--ondark);}
 .brand{color:var(--ondark);font-family:var(--brandfont);display:inline-flex;align-items:center;gap:10px;font-weight:700;}
 

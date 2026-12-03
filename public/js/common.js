@@ -20,26 +20,11 @@ function el(tag, attrs, ...children) {
 }
 
 let appName = 'markIt';
-const SHAPES = [
-  'M12 3 22 20H2Z',                       // triangle
-  'M12 2 22 12 12 22 2 12Z',              // diamond
-  'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', // circle
-  'M4 4h16v16H4Z',                        // square
-];
 const SVGNS = 'http://www.w3.org/2000/svg';
-function shape(i) {
-  const svg = document.createElementNS(SVGNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  const p = document.createElementNS(SVGNS, 'path');
-  p.setAttribute('d', SHAPES[i]);
-  svg.append(p);
-  return el('span', { class: 'shape' }, svg);
-}
-
-// Letter + shape, so an answer is never identified by colour alone.
-// Colour shape only; the option text says what the answer is.
-function badge(i) { return el('span', { class: 'badge', 'aria-hidden': 'true' }, shape(i)); }
+// Each option is marked by its letter, so an answer is never identified by colour alone.
+const LETTERS = ['A', 'B', 'C', 'D'];
+// Option letter only (no shape icon).
+function badge(i) { return el('span', { class: 'badge', 'aria-hidden': 'true' }, LETTERS[i]); }
 
 // Empty radio ring; CSS fills it when its button is selected.
 function radio() { return el('span', { class: 'radio', 'aria-hidden': 'true' }); }

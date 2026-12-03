@@ -144,7 +144,7 @@
 
     if (v.state === 'question') {
       if (v.myChoice !== null) {
-        announce(`Answer received: ${q.options[v.myChoice]}`);
+        announce(`Answer ${LETTERS[v.myChoice]} received: ${q.options[v.myChoice]}`);
         app.replaceChildren(counter, el('div', { class: `card locked opt-${v.myChoice}` },
           el('div', { class: 'chosen' }, badge(v.myChoice)),
           el('h1', {}, q.type === 'poll' ? 'Vote recorded' : 'Got it, thank you!'),
@@ -169,7 +169,7 @@
       // Rank is shown only as good news, so nobody is told they are last.
       const top = v.me.rank <= 3 && v.me.score > 0;
       const rank = el('p', { class: 'rankline' }, top ? `You are #${v.me.rank} with ${v.me.score} pts` : `You have ${v.me.score} pts`);
-      const answerName = r.correctIndex != null ? q.options[r.correctIndex] : '';
+      const answerName = r.correctIndex != null ? `${LETTERS[r.correctIndex]}: ${q.options[r.correctIndex]}` : '';
       let box;
       if (q.type === 'poll') box = statusBox('🗳️', r.answered ? 'Thanks for voting' : 'No vote this time', 'See how everyone voted on the big screen.');
       else if (r.voided) box = statusBox('🚫', 'Question voided', 'No points for anyone on this one.');
