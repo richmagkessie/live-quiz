@@ -198,7 +198,7 @@
           el('h1', {}, v.playerCount ? `${plural(v.playerCount, 'player')} in` : 'Welcome! Come on in'),
           el('div', { class: 'chips' }, v.players.length
             ? v.players.map((p) => el('button', { class: `chip${p.connected ? '' : ' offline'}`, title: `Remove ${p.name}`, 'aria-label': `Remove ${p.name}${p.connected ? '' : ' (disconnected)'}`, onclick: () => confirm(`Remove ${p.name} from the quiz?`) && send('host:kick', { playerId: p.id }) }, p.name))
-            : el('p', { class: 'waiting' }, 'Names appear here as people join.')),
+            : el('p', { class: 'waiting' }, 'Index numbers appear here as people join.')),
           el('div', { class: 'controls' }, el('span', { class: 'small muted', style: { marginRight: 'auto' } }, `${plural(v.total, 'question')} ready`),
             el('button', { class: 'btn primary big', disabled: !v.playerCount, onclick: () => send('host:next') }, 'Start quiz ▶'))));
     } else if (v.state === 'question') {

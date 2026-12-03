@@ -1,5 +1,5 @@
 'use strict';
-// Player phone view: join with PIN + name, answer, see results.
+// Player phone view: join with PIN + index number, answer, see results.
 (() => {
   const app = document.getElementById('app');
   const meEl = document.getElementById('me');
@@ -24,6 +24,23 @@
     t.style.setProperty('--p', `${total ? (left / total) * 100 : 0}%`);
     t.firstChild.textContent = Math.ceil(left / 1000);
   });
+
+  // Progress bar shown while a player waits: drains to zero, or slides when the wait has no set length.
+  const waitTimer = countdown((left, total) => {
+    const w = document.getElementById('pwait');
+    if (!w) return;
+    w.querySelector('.fill').style.width = `${total ? (left / total) * 100 : 0}%`;
+    const s = Math.ceil(left / 1000);
+    w.querySelector('.secs').textContent = s ? `${s}s` : '';
+  });
+  function waitBar(label, leftMs, totalMs) {
+    const timed = leftMs != null;
+    const bar = el('div', { id: 'pwait', class: `waitbar${timed ? '' : ' open'}` },
+      el('div', { class: 'waitlabel' }, el('span', {}, label), el('span', { class: 'secs', 'aria-hidden': 'true' })),
+      el('div', { class: 'track', 'aria-hidden': 'true' }, el('div', { class: 'fill' })));
+    if (timed) requestAnimationFrame(() => waitTimer.start(leftMs, totalMs));
+    return bar;
+  }
 
   const socket = io({ reconnectionDelayMax: 3000 });
   socket.on('connect', () => {
@@ -63,7 +80,7 @@
     shown = '';
     meEl.textContent = '';
     const pinInput = el('input', { id: 'pin', inputmode: 'numeric', autocomplete: 'off', maxlength: '7', placeholder: '123 456', value: urlPin });
-    const nameInput = el('input', { id: 'name', autocomplete: 'nickname', maxlength: '20', enterkeyhint: 'go' });
+    const nameInput = el('input', { id: 'name', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '24', enterkeyhint: 'go' });
     const err = el('p', { class: 'error center', role: 'alert' }, error || '');
     const btn = el('button', { class: 'btn primary big', type: 'submit' }, "Let's go");
     const form = el('form', {
@@ -73,7 +90,7 @@
         const pin = pinInput.value.replace(/\D/g, '');
         const name = nameInput.value.trim();
         if (pin.length !== 6) { err.textContent = 'The quiz PIN has 6 digits.'; return; }
-        if (!name) { err.textContent = 'Please enter your name.'; nameInput.focus(); return; }
+        if (!name) { err.textContent = 'Please enter your index number.'; nameInput.focus(); return; }
         btn.disabled = true; err.textContent = '';
         socket.emit('player:join', { pin, name }, (res) => {
           btn.disabled = false;
@@ -85,7 +102,7 @@
     },
       el('h1', {}, 'Join the quiz'),
       el('label', { class: 'f' }, 'Quiz PIN', pinInput),
-      el('label', { class: 'f' }, 'Name or nickname', nameInput),
+      el('label', { class: 'f' }, 'Index number', nameInput),
       err, btn,
       el('p', { class: 'forgot' }, "Can't find the PIN? ", smallLink('/help', 'Get help')));
     app.replaceChildren(form, agreement('joining'));
@@ -119,8 +136,9 @@
     if (key && key === shown) return;
     shown = key;
     timer.stop();
+    waitTimer.stop();
 
-    if (v.state === 'lobby') return screen('✅', `You're in, ${v.me.name}!`, 'See your name on the big screen? The quiz starts soon.');
+    if (v.state === 'lobby') return screen('✅', `You're in, ${v.me.name}!`, 'See your index number on the big screen? The quiz starts soon.');
 
     const counter = q ? el('div', { class: 'qcount' }, el('span', {}, `Question ${v.qIndex + 1} of ${v.total}`, q.type === 'poll' ? el('span', { class: 'tag' }, 'Poll') : null)) : null;
 
@@ -130,7 +148,8 @@
         app.replaceChildren(counter, el('div', { class: `card locked opt-${v.myChoice}` },
           el('div', { class: 'chosen' }, badge(v.myChoice)),
           el('h1', {}, q.type === 'poll' ? 'Vote recorded' : 'Got it, thank you!'),
-          el('p', { class: 'muted' }, 'Waiting for everyone else…')));
+          el('p', { class: 'muted' }, 'Waiting for everyone else…')),
+          waitBar('Time left for others', q.remainingMs, q.timeLimit * 1000));
         return;
       }
       announce(`Question ${v.qIndex + 1}. ${q.text}`);
@@ -158,7 +177,8 @@
       else if (r.correct) box = statusBox('🎉', 'Correct!', v.me.streak > 1 ? `🔥 ${v.me.streak} in a row` : '', 'right', `+${r.points}`);
       else box = statusBox('💡', 'Good try, keep going!', `The answer is ${answerName}`, 'wrong');
       const more = v.qIndex + 1 < v.total;
-      app.replaceChildren(counter, box, rank, el('p', { class: 'loading' }, el('span', { class: 'spin', 'aria-hidden': 'true' }), more ? 'Next question coming up' : 'Final results coming up'));
+      const label = more ? 'Next question coming up' : 'Final results coming up';
+      app.replaceChildren(counter, box, rank, v.wait ? waitBar(label, v.wait.leftMs, v.wait.totalMs) : waitBar(`${label} when the host is ready`));
       return;
     }
 

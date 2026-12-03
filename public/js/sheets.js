@@ -108,7 +108,7 @@ async function resultsWorkbook(csvText, title) {
   } catch { /* the sheet is fine without the logo */ }
 
   const row5 = ws.getRow(5); row5.height = 8;
-  const label = { rank: 'Rank', name: 'Name', score: 'Score', correct: 'Correct', answered: 'Answered' };
+  const label = { rank: 'Rank', name: 'Index number', score: 'Score', correct: 'Correct', answered: 'Answered' };
   head.forEach((h, i) => {
     const c = ws.getCell(6, i + 1);
     c.value = label[h] || h;

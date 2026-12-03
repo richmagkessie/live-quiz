@@ -67,7 +67,7 @@ test('a full game: join, answer, reveal, poll, leaderboard, final, results', asy
   }
   assert.equal((await emit(players[0].s, 'player:join', { pin, name: 'x' })).ok, true, 'a socket can rejoin as someone else');
   const dupe = await connect();
-  assert.match((await emit(dupe, 'player:join', { pin, name: 'ama' })).error, /already taken/);
+  assert.match((await emit(dupe, 'player:join', { pin, name: 'ama' })).error, /already joined/);
   assert.match((await emit(dupe, 'player:join', { pin: '000000', name: 'Zed' })).error, /No quiz/);
 
   const lobby = await until(host, 'host:state', (v) => v.playerCount === 4);
@@ -133,6 +133,6 @@ test('a full game: join, answer, reveal, poll, leaderboard, final, results', asy
   const res = await fetch(`${url}/api/results/${pin}?token=${encodeURIComponent(created.hostToken)}`);
   assert.equal(res.status, 200);
   const csv = await res.text();
-  assert.match(csv, /rank,name,score,correct,answered,Q1,Q2 \(poll\),Q3/);
+  assert.match(csv, /rank,index_number,score,correct,answered,Q1,Q2 \(poll\),Q3/);
   assert.equal(csv.trim().split('\r\n').length, 4);
 });

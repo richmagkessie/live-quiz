@@ -93,9 +93,9 @@ test('names are unique per game, trimmed and length-limited', () => {
   const { g } = makeGame([Q('q1')]);
   g.addPlayer('  Abena   Mensah ');
   assert.equal([...g.players.values()][0].name, 'Abena Mensah');
-  assert.throws(() => g.addPlayer('abena mensah'), /already taken/);
-  assert.throws(() => g.addPlayer('   '), /enter your name/);
-  assert.equal(g.addPlayer('x'.repeat(50)).name.length, 20);
+  assert.throws(() => g.addPlayer('abena mensah'), /already joined/);
+  assert.throws(() => g.addPlayer('   '), /enter your index number/);
+  assert.equal(g.addPlayer('x'.repeat(50)).name.length, 24);
   g.destroy();
 });
 
@@ -150,4 +150,27 @@ test('results CSV has one row per player and guards against formulas', () => {
   assert.match(csv[0], /Q2 \(poll\)/);
   assert.match(csv[1], /^1,'=cmd,1000,1,2,A ✓,D$/);
   g.destroy();
+});
+
+test('players see how long until the next question while auto-advance runs', () => {
+  const { g, clock } = makeGame([Q('q1'), Q('poll', 0, 'poll'), Q('q3')], { auto: true, revealMs: 6000, leaderboardMs: 10000 });
+  const p = g.addPlayer('Esi');
+  g.next();
+  assert.equal(g.playerView(p).wait, null, 'no wait bar data while the question is open');
+  g.next(); // reveal of a quiz question: reveal + leaderboard still to come
+  clock.advance(1000);
+  assert.deepEqual(g.playerView(p).wait, { leftMs: 15000, totalMs: 16000 });
+  g.next(); // leaderboard
+  clock.advance(4000);
+  assert.deepEqual(g.playerView(p).wait, { leftMs: 6000, totalMs: 16000 });
+  g.next(); g.next(); // poll reveal goes straight to the next question
+  assert.deepEqual(g.playerView(p).wait, { leftMs: 6000, totalMs: 6000 });
+  g.setPaused(true);
+  assert.equal(g.playerView(p).wait, null, 'paused: no set length');
+  g.destroy();
+  const manual = makeGame([Q('q1'), Q('q2')]);
+  const m = manual.g.addPlayer('Yaw');
+  manual.g.next(); manual.g.next();
+  assert.equal(manual.g.playerView(m).wait, null, 'host advances by hand: no set length');
+  manual.g.destroy();
 });

@@ -6,7 +6,7 @@
 
 const crypto = require('node:crypto');
 
-const MAX_NAME = 20;
+const MAX_NAME = 24;
 const ANSWER_GRACE_MS = 400; // network allowance after the visible timer ends
 const MAX_POINTS = 1000;     // instant correct answer
 const MIN_POINTS = 500;      // correct answer on the last tick
@@ -47,10 +47,10 @@ class Game {
   // ── players ──
   addPlayer(rawName) {
     const name = cleanName(rawName);
-    if (!name) throw new Error('Please enter your name.');
+    if (!name) throw new Error('Please enter your index number.');
     if (this.state === 'final') throw new Error('This quiz has finished.');
     const taken = this.activePlayers().some((p) => p.name.toLowerCase() === name.toLowerCase());
-    if (taken) throw new Error('That name is already taken in this quiz. Try another.');
+    if (taken) throw new Error('That index number has already joined this quiz. Check it and try again.');
     const p = { id: crypto.randomUUID(), token: token(), name, answers: [], connected: true, kicked: false, joinedAt: this.now() };
     this.players.set(p.id, p);
     this.touch();
@@ -301,6 +301,17 @@ class Game {
     };
   }
 
+  // Time until the next question (or final results) while auto-advance runs, else null.
+  // Reveal is followed by the leaderboard except after a poll or the last question.
+  nextWait() {
+    if (!this.auto.deadline || (this.state !== 'reveal' && this.state !== 'leaderboard')) return null;
+    const left = Math.max(0, this.auto.deadline - this.now());
+    const { revealMs, leaderboardMs } = this.timing;
+    if (this.state === 'leaderboard') return { leftMs: left, totalMs: revealMs + leaderboardMs };
+    const after = this.question.type === 'quiz' && !this.isLastQuestion ? leaderboardMs : 0;
+    return { leftMs: left + after, totalMs: revealMs + after };
+  }
+
   playerView(p) {
     const board = this.leaderboard();
     const mine = board.find((r) => r.id === p.id) || { score: 0, rank: board.length, streak: 0 };
@@ -315,6 +326,7 @@ class Game {
       question: null,
       myChoice: a ? a.choice : null,
       result: null,
+      wait: this.nextWait(),
     };
     if (q && this.state !== 'lobby' && this.state !== 'final') {
       view.question = { type: q.type, text: q.text, options: q.options, timeLimit: q.timeLimit, remainingMs: this.state === 'question' ? Math.max(0, this.deadline - this.now()) : 0 };
@@ -338,7 +350,7 @@ class Game {
       if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // stop spreadsheets running formulas
       return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
-    const head = ['rank', 'name', 'score', 'correct', 'answered'];
+    const head = ['rank', 'index_number', 'score', 'correct', 'answered'];
     this.questions.forEach((q, i) => head.push(`Q${i + 1}${q.type === 'poll' ? ' (poll)' : ''}${this.voided.has(i) ? ' (voided)' : ''}`));
     const lines = [head.map(esc).join(',')];
     const byId = new Map(this.activePlayers().map((p) => [p.id, p]));
