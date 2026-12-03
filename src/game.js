@@ -48,9 +48,9 @@ class Game {
   addPlayer(rawName) {
     const name = cleanName(rawName);
     if (!name) throw new Error('Please enter your name.');
-    if (this.state === 'final') throw new Error('This game has finished.');
+    if (this.state === 'final') throw new Error('This quiz has finished.');
     const taken = this.activePlayers().some((p) => p.name.toLowerCase() === name.toLowerCase());
-    if (taken) throw new Error('That name is already taken in this game. Try another.');
+    if (taken) throw new Error('That name is already taken in this quiz. Try another.');
     const p = { id: crypto.randomUUID(), token: token(), name, answers: [], connected: true, kicked: false, joinedAt: this.now() };
     this.players.set(p.id, p);
     this.touch();
@@ -98,7 +98,7 @@ class Game {
     if (this.state === 'leaderboard') {
       return this.isLastQuestion ? this.finish() : this.startQuestion(this.qIndex + 1);
     }
-    throw new Error('The game has finished.');
+    throw new Error('The quiz has finished.');
   }
 
   startQuestion(i) {
@@ -133,8 +133,8 @@ class Game {
   }
 
   endGame() {
-    if (this.state === 'final') throw new Error('The game has already finished.');
-    if (this.state === 'lobby') throw new Error('The game has not started yet.');
+    if (this.state === 'final') throw new Error('The quiz has already finished.');
+    if (this.state === 'lobby') throw new Error('The quiz has not started yet.');
     this.finish();
   }
 
@@ -146,7 +146,7 @@ class Game {
   }
 
   setPaused(paused) {
-    if (!this.auto.enabled) throw new Error('Auto-advance is off for this game.');
+    if (!this.auto.enabled) throw new Error('Auto-advance is off for this quiz.');
     this.auto.paused = !!paused;
     if (this.auto.paused) {
       clearTimeout(this.timers.auto);
@@ -178,7 +178,7 @@ class Game {
   // ── answers & scoring ──
   answer(playerId, qIndex, choice) {
     const p = this.players.get(playerId);
-    if (!p || p.kicked) throw new Error('You are not in this game.');
+    if (!p || p.kicked) throw new Error('You are not in this quiz.');
     if (this.state !== 'question' || qIndex !== this.qIndex) throw new Error('This question has closed.');
     const q = this.question;
     if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) throw new Error('Choose one of the answers.');

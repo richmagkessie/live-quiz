@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1222">
-<title>Live Quiz</title>
+<meta name="theme-color" content="#121212">
+<title>markIt</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=21">
 </head>
 <body class="player">
 <div id="conn" class="conn hidden">Reconnecting…</div>
-<header class="player-top"><span id="brand"></span><span id="me" class="me"></span></header>
+<header class="player-top"><span id="brand"></span><span class="tagline">made for the <b>whole class</b></span><span id="me" class="me"></span></header>
+<div id="sr" class="sr" role="status"></div>
 <main id="app" class="player-main"></main>
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/common.js"></script>
-<script src="/js/player.js"></script>
+<script src="/js/common.js?v=21"></script>
+<script src="/js/player.js?v=21"></script>
 </body>
 </html>

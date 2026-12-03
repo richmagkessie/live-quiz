@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1222">
+<meta name="theme-color" content="#121212">
 <meta name="robots" content="noindex">
-<title>Live Quiz · Host</title>
+<title>markIt · Host</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=21">
 </head>
 <body class="host">
 <div id="conn" class="conn hidden">Reconnecting to the server…</div>
 <div id="toast" class="toast hidden" role="status"></div>
+<div id="sr" class="sr" role="status"></div>
 <main id="app" class="host-main"></main>
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/common.js"></script>
-<script src="/js/host.js"></script>
+<script src="/js/common.js?v=21"></script>
+<script src="/js/sheets.js?v=21"></script>
+<script src="/js/host.js?v=21"></script>
 </body>
 </html>

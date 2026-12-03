@@ -9,7 +9,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: APP_NAME
-        value: Live Quiz
+        value: markIt
       - key: HOST_PASSWORD
         sync: false   # set it in the Render dashboard
       - key: NODE_VERSION

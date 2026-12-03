@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>Reset the host password · markIt</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=21">
+</head>
+<body>
+<div class="doc">
+<header class="intro"><span id="brand"></span><p class="tagline">made for the <b>whole class</b></p></header>
+<main class="card">
+<h1>Reset the host password</h1>
+<p>There is one host password, and it is set on the computer or service that runs the quiz. For safety it cannot be changed from this page.</p>
+<h2>Not the person who runs the server?</h2>
+<p>Ask them for the current password.</p>
+<h2>Running it on your own computer</h2>
+<ol><li>Open the file named <code>.env</code> in the quiz folder.</li><li>Find the line <code>HOST_PASSWORD=</code> and type a new password after the equals sign.</li><li>Save the file, then stop the server and start it again with <code>npm start</code>.</li></ol>
+<p>With no password in that file, the server prints a temporary one each time it starts.</p>
+<h2>Running it on Render</h2>
+<p>Open the service's <b>Environment</b> page, change <code>HOST_PASSWORD</code> and save. Render then redeploys it.</p>
+<p><b>Before you restart:</b> restarting ends every quiz in progress, so download any results first.</p>
+</main>
+</div>
+<script src="/js/common.js?v=21"></script>
+<script>document.getElementById('brand').append(brand()); loadConfig('Reset the host password');</script>
+</body>
+</html>

@@ -68,7 +68,7 @@ test('a full game: join, answer, reveal, poll, leaderboard, final, results', asy
   assert.equal((await emit(players[0].s, 'player:join', { pin, name: 'x' })).ok, true, 'a socket can rejoin as someone else');
   const dupe = await connect();
   assert.match((await emit(dupe, 'player:join', { pin, name: 'ama' })).error, /already taken/);
-  assert.match((await emit(dupe, 'player:join', { pin: '000000', name: 'Zed' })).error, /No game/);
+  assert.match((await emit(dupe, 'player:join', { pin: '000000', name: 'Zed' })).error, /No quiz/);
 
   const lobby = await until(host, 'host:state', (v) => v.playerCount === 4);
   const extra = lobby.players.find((p) => p.name === 'x');

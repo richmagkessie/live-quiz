@@ -25,7 +25,7 @@ module.exports = {
   ROOT,
   PUBLIC_DIR: path.join(ROOT, 'public'),
   PORT: Number(env.PORT) || 3000,
-  APP_NAME: (env.APP_NAME || 'Live Quiz').slice(0, 40),
+  APP_NAME: (env.APP_NAME || 'markIt').slice(0, 40),
   HOST_PASSWORD: hostPassword,
   GENERATED_PASSWORD: generatedPassword,
   PUBLIC_URL: (env.PUBLIC_URL || '').replace(/\/+$/, ''), // e.g. https://quiz.example.com

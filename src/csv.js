@@ -106,7 +106,7 @@ function parseQuestions(input) {
   });
 
   if (!questions.length && !errors.length) errors.push('No questions found below the header row.');
-  if (questions.length > LIMITS.questions) errors.push(`A game can have at most ${LIMITS.questions} questions (found ${questions.length}).`);
+  if (questions.length > LIMITS.questions) errors.push(`A quiz can have at most ${LIMITS.questions} questions (found ${questions.length}).`);
   return errors.length ? { questions: [], errors: errors.slice(0, 30) } : { questions, errors: [] };
 }
 

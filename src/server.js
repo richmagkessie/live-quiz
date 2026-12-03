@@ -46,7 +46,7 @@ function createApp(overrides = {}) {
       const pin = String(crypto.randomInt(100000, 1000000));
       if (!games.has(pin)) return pin;
     }
-    throw new Error('No free game PIN. Try again.');
+    throw new Error('No free quiz PIN. Try again.');
   }
 
   function joinUrl(socket, pin) {
@@ -106,7 +106,7 @@ function createApp(overrides = {}) {
     const ackOf = (cb) => (typeof cb === 'function' ? cb : () => {});
 
     function asHost() {
-      if (role !== 'host' || !game || !games.has(game.pin)) throw new Error('You are not hosting a game.');
+      if (role !== 'host' || !game || !games.has(game.pin)) throw new Error('You are not hosting a quiz.');
       return game;
     }
 
@@ -117,7 +117,7 @@ function createApp(overrides = {}) {
       if (typeof data.csv !== 'string' || data.csv.length > 1_000_000) throw new Error('Upload a CSV file under 1 MB.');
       const { questions, errors } = parseQuestions(data.csv);
       if (errors.length) return { ok: false, error: 'The questions file has problems.', errors };
-      if (games.size >= cfg.MAX_GAMES) throw new Error('The server is full of games right now. Try again later.');
+      if (games.size >= cfg.MAX_GAMES) throw new Error('The server is full of quizzes right now. Try again later.');
       const g = new Game({
         pin: newPin(), title: data.title, questions, auto: data.auto !== false,
         revealMs: cfg.REVEAL_MS, leaderboardMs: cfg.LEADERBOARD_MS, onChange: scheduleBroadcast,
@@ -132,7 +132,7 @@ function createApp(overrides = {}) {
 
     socket.on('host:resume', (data, cb) => reply(ackOf(cb), async () => {
       const g = games.get(String((data || {}).pin || ''));
-      if (!g || !safeEqual((data || {}).hostToken || '', g.hostToken)) throw new Error('That game has ended or the server restarted.');
+      if (!g || !safeEqual((data || {}).hostToken || '', g.hostToken)) throw new Error('That quiz has ended or the server restarted.');
       role = 'host'; game = g;
       socket.join(`host:${g.pin}`);
       socket.emit('host:state', g.hostView());
@@ -153,8 +153,8 @@ function createApp(overrides = {}) {
       data = data || {};
       if (limited('join:' + ipOf(socket), 60, 60000)) throw new Error('Too many attempts. Wait a minute and try again.');
       const g = games.get(String(data.pin || '').replace(/\D/g, ''));
-      if (!g) throw new Error('No game with that PIN. Check the number on the main screen.');
-      if (g.activePlayers().length >= cfg.MAX_PLAYERS) throw new Error('This game is full.');
+      if (!g) throw new Error('No quiz with that PIN. Check the number on the main screen.');
+      if (g.activePlayers().length >= cfg.MAX_PLAYERS) throw new Error('This quiz is full.');
       const p = g.addPlayer(data.name);
       // One socket plays as one player: release any previous identity on this connection.
       if (player && player.socketId === socket.id && games.has(game.pin)) { player.socketId = null; game.setConnected(player, false); }
@@ -168,7 +168,7 @@ function createApp(overrides = {}) {
       data = data || {};
       const g = games.get(String(data.pin || ''));
       const p = g && g.findByToken(String(data.token || ''));
-      if (!p) throw new Error(g ? 'You are no longer in this game. Join again.' : 'That game has ended.');
+      if (!p) throw new Error(g ? 'You are no longer in this quiz. Join again.' : 'That quiz has ended.');
       if (p.socketId && p.socketId !== socket.id) io.to(p.socketId).emit('player:replaced');
       if (player && player !== p && player.socketId === socket.id && games.has(game.pin)) { player.socketId = null; game.setConnected(player, false); }
       p.socketId = socket.id;
@@ -179,7 +179,7 @@ function createApp(overrides = {}) {
     }));
 
     socket.on('player:answer', (data, cb) => reply(ackOf(cb), () => {
-      if (role !== 'player' || !player || !games.has(game.pin)) throw new Error('Join a game first.');
+      if (role !== 'player' || !player || !games.has(game.pin)) throw new Error('Join a quiz first.');
       data = data || {};
       game.answer(player.id, Number(data.qIndex), Number(data.choice));
     }));
